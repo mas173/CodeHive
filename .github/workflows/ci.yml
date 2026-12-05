@@ -1,0 +1,89 @@
+name: CodeHive CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  server-checks:
+    name: Server Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for server package.json
+        id: check_server
+        run: |
+          if [ -f "server/package.json" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "server/package.json not initialized yet — skipping server checks."
+          fi
+
+      - name: Setup Node.js
+        if: steps.check_server.outputs.exists == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install server dependencies
+        if: steps.check_server.outputs.exists == 'true'
+        working-directory: server
+        run: |
+          if [ -f "package-lock.json" ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Run server lint and tests
+        if: steps.check_server.outputs.exists == 'true'
+        working-directory: server
+        run: |
+          npm run lint --if-present
+          npm test --if-present
+
+  client-checks:
+    name: Client Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for client package.json
+        id: check_client
+        run: |
+          if [ -f "client/package.json" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "client/package.json not initialized yet — skipping client checks."
+          fi
+
+      - name: Setup Node.js
+        if: steps.check_client.outputs.exists == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install client dependencies
+        if: steps.check_client.outputs.exists == 'true'
+        working-directory: client
+        run: |
+          if [ -f "package-lock.json" ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Run client lint, tests, and build
+        if: steps.check_client.outputs.exists == 'true'
+        working-directory: client
+        run: |
+          npm run lint --if-present
+          npm test --if-present
+          npm run build --if-present

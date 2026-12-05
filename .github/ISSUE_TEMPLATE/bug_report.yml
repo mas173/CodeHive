@@ -1,0 +1,63 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in CodeHive
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **CodeHive**! Please fill out the details below so maintainers and contributors can reproduce and fix the issue quickly.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the application is affected?
+      options:
+        - Frontend (client)
+        - Backend API (server)
+        - Real-time / Socket.IO
+        - Database / Schema
+        - Documentation / Tooling
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Steps to trigger the behavior.
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Observe error '...'
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, OS, Node.js version, or relevant logs (redact any secrets).
+      placeholder: |
+        - OS:
+        - Browser:
+        - Node.js:
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-submission check
+      options:
+        - label: I searched existing issues to make sure this is not a duplicate.
+          required: true

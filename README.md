@@ -74,10 +74,53 @@ Middleware Layer (Auth, Validation, RBAC)
 Feature Modules -> Service Layer -> MongoDB Database
 ```
 
+### Repository Structure
+
+```text
+CodeHive/
+├── .github/
+│   ├── ISSUE_TEMPLATE/        # Bug report, feature request & good-first-issue forms
+│   ├── workflows/             # CI pipeline (ci.yml)
+│   └── PULL_REQUEST_TEMPLATE.md
+├── client/                    # React frontend
+│   ├── .env.example
+│   ├── public/assets/
+│   └── src/
+│       ├── app/               # Router, providers & app bootstrap
+│       ├── assets/            # Images, icons & brand media
+│       ├── components/        # Shared ui/, layout/ & common/ components
+│       ├── features/          # Feature modules (landing, auth, dsa-tracker, roadmaps, ...)
+│       ├── hooks/             # Shared React hooks
+│       ├── services/          # API & Socket.IO clients
+│       ├── styles/            # Global styles & light/dark theme tokens
+│       ├── tests/             # Shared frontend test utilities
+│       └── utils/             # Shared client helpers
+├── server/                    # Node.js + Express + MongoDB + Socket.IO backend
+│   ├── .env.example
+│   ├── scripts/               # Database seeders (official sheets, roadmaps, badges)
+│   └── src/
+│       ├── config/            # Env, MongoDB, CORS, OAuth & Cloudinary setup
+│       ├── jobs/              # Background sync & scheduled tasks
+│       ├── middlewares/       # Auth, RBAC, validation, rate limit & error handlers
+│       ├── modules/           # Domain modules (auth, problems, sheets, roadmaps, ...)
+│       ├── routes/            # Versioned /api/v1/ router entrypoint
+│       ├── sockets/           # Socket.IO study room & timer handlers
+│       ├── tests/             # unit/, integration/ & security/ suites
+│       └── utils/             # Shared error, response & logging utilities
+├── tests/
+│   └── e2e/                   # Cross-stack end-to-end tests
+├── docs/                      # Architecture, API conventions & setup guides
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── README.md
+├── SECURITY.md
+└── SRS.md
+```
+
 ### Planned Module Layout
 
 ```text
-# Backend feature module pattern
+# Backend feature module pattern (server/src/modules/<domain>/)
 modules/
   problems/
     problem.model.js
@@ -87,7 +130,7 @@ modules/
     problem.validation.js
     problem.test.js
 
-# Frontend feature module pattern
+# Frontend feature module pattern (client/src/features/<feature>/)
 features/
   dsa-tracker/
     components/
@@ -114,6 +157,9 @@ features/
 ## Documentation
 
 - [Software Requirements Specification (SRS)](./SRS.md) — Detailed functional/non-functional requirements, database collections, API endpoints, security requirements, testing strategy, and acceptance criteria.
+- [Architecture Overview](./docs/ARCHITECTURE.md) — Decoupled MERN modular monolith architecture and folder responsibilities.
+- [API & Real-Time Conventions](./docs/API_CONVENTIONS.md) — `/api/v1/` endpoint groups, response envelope, and Socket.IO rules.
+- [Local Development Setup](./docs/SETUP.md) — Prerequisites, environment configuration, and planned workspace scripts.
 
 ---
 
@@ -121,8 +167,7 @@ features/
 
 CodeHive is designed as a modular open-source project welcoming contributors across frontend, backend, database design, UI/UX, and QA.
 
-Before contributing:
-- Review [SRS.md](./SRS.md) to align with module boundaries, API versioning (`/api/v1/`), and security guidelines.
-- Ensure new backend/frontend modules include unit and integration tests.
+- Read [CONTRIBUTING.md](./CONTRIBUTING.md) for branching, module conventions, commit style, and PR verification requirements.
+- Follow our [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) in all community interactions.
+- Report security concerns privately via [SECURITY.md](./SECURITY.md).
 - Never commit secrets or `.env` files to version control.
-- Follow pull request review and CI checks once repository tooling is initialized.

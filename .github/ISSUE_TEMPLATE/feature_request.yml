@@ -1,0 +1,43 @@
+name: Feature Request
+description: Propose a new feature or enhancement aligned with the CodeHive SRS
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest an enhancement or propose implementing a module from `SRS.md`.
+  - type: input
+    id: srs_ref
+    attributes:
+      label: Related SRS Requirement / Phase (if applicable)
+      placeholder: "e.g., FR-05 (Learning Roadmaps) / Phase 2"
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What problem does this solve for students or contributors?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the expected UX, API endpoints, or module behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Measurable outcomes required to consider this complete.
+      placeholder: |
+        - [ ] API endpoint documented and validated
+        - [ ] UI responsive in light and dark modes
+        - [ ] Unit/integration tests added
+  - type: checkboxes
+    id: volunteer
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on implementing this issue.

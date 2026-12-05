@@ -1,0 +1,34 @@
+name: Good First Issue
+description: Maintainer template for beginner-friendly open-source tasks
+title: "[Good First Issue]: "
+labels: ["good first issue", "help wanted"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Task Summary
+      description: Concise overview of the task for new contributors.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Target Directory / Files
+      description: Point contributors to the exact module or feature folder.
+      placeholder: "e.g., client/src/features/dsa-tracker/ or server/src/modules/problems/"
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements & References
+      description: Link relevant SRS sections and outline expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: testing
+    attributes:
+      label: Verification Steps
+      description: How contributors should test their changes before opening a PR.
+    validations:
+      required: true
