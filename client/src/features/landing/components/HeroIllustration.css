@@ -1,0 +1,144 @@
+.ch-hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin-left: auto;
+  padding-top: 28px;
+}
+
+.ch-hero-visual__slogan {
+  position: absolute;
+  top: 6px;
+  left: 52%;
+  transform: translateX(-50%) rotate(-3deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ch-hero-visual__image-stage {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.ch-hero-visual__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .ch-hero-visual__image-stage {
+  background: radial-gradient(circle at center, #ffffff 0%, #eaf6ef 100%);
+  padding: 10px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .ch-hero-visual__img {
+  mix-blend-mode: normal;
+  border-radius: 20px;
+}
+
+.ch-streak-card {
+  position: absolute;
+  top: 26px;
+  right: 8px;
+  z-index: 4;
+  min-width: 124px;
+  padding: 10px 14px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.ch-streak-card__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ch-streak-card__flame {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ch-streak-card__count {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.ch-streak-card__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.ch-streak-card__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ch-trophy-card {
+  position: absolute;
+  top: 46%;
+  right: 6px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 62px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.ch-bulb-badge {
+  position: absolute;
+  bottom: 18%;
+  right: 16px;
+  z-index: 4;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+@media (max-width: 960px) {
+  .ch-hero-visual {
+    margin: 0 auto;
+    max-width: 540px;
+  }
+}
+
+@media (max-width: 540px) {
+  .ch-streak-card {
+    top: 8px;
+    right: 0;
+    min-width: 106px;
+    padding: 8px 10px;
+  }
+
+  .ch-trophy-card {
+    width: 52px;
+    height: 50px;
+    right: 0;
+  }
+
+  .ch-bulb-badge {
+    display: none;
+  }
+}

@@ -1,0 +1,37 @@
+.ch-landing {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 70px);
+}
+
+.ch-landing__blob {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 9999px;
+  filter: blur(2px);
+}
+
+.ch-landing__blob--top-right {
+  top: -120px;
+  right: -120px;
+  width: 620px;
+  height: 520px;
+  background: radial-gradient(circle at 40% 45%, var(--blob-mint-1), transparent 70%);
+}
+
+.ch-landing__blob--bottom-left {
+  bottom: -140px;
+  left: -140px;
+  width: 520px;
+  height: 460px;
+  background: radial-gradient(circle at 50% 50%, var(--blob-mint-2), transparent 72%);
+}
+
+.ch-landing__blob--bottom-right {
+  bottom: -80px;
+  right: -140px;
+  width: 540px;
+  height: 420px;
+  background: radial-gradient(circle at 45% 50%, var(--blob-mint-1), transparent 72%);
+}

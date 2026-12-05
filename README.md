@@ -112,6 +112,7 @@ CodeHive/
 ├── docs/                      # Architecture, API conventions & setup guides
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
+├── LICENSE.md
 ├── README.md
 ├── SECURITY.md
 └── SRS.md
@@ -171,3 +172,9 @@ CodeHive is designed as a modular open-source project welcoming contributors acr
 - Follow our [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) in all community interactions.
 - Report security concerns privately via [SECURITY.md](./SECURITY.md).
 - Never commit secrets or `.env` files to version control.
+
+---
+
+## License
+
+This project is licensed under the MIT License — see [LICENSE.md](./LICENSE.md) for details.

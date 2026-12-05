@@ -1,0 +1,32 @@
+.ch-trusted {
+  position: relative;
+  z-index: 2;
+  padding: 18px 0 42px;
+  text-align: center;
+}
+
+.ch-trusted__heading {
+  margin: 0 0 22px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ch-trusted__highlight {
+  color: var(--brand-primary);
+  font-weight: 800;
+}
+
+.ch-trusted__logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 32px 48px;
+}
+
+@media (max-width: 640px) {
+  .ch-trusted__logos {
+    gap: 20px 28px;
+  }
+}

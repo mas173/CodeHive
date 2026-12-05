@@ -1,0 +1,56 @@
+.ch-social-proof {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ch-avatar-stack {
+  display: flex;
+  align-items: center;
+}
+
+.ch-avatar-stack__img,
+.ch-avatar-stack__svg {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 2px solid var(--bg-surface);
+  object-fit: cover;
+  margin-left: -10px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ch-avatar-stack__img:first-child {
+  margin-left: 0;
+}
+
+.ch-social-proof__meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.ch-social-proof__count {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ch-social-proof__label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.ch-social-proof__squiggle {
+  margin-left: 10px;
+}
+
+@media (max-width: 480px) {
+  .ch-social-proof__squiggle {
+    display: none;
+  }
+}

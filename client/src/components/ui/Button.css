@@ -1,0 +1,68 @@
+.ch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease,
+    border-color 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
+}
+
+.ch-btn:active {
+  transform: translateY(1px);
+}
+
+.ch-btn--sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 0.875rem;
+}
+
+.ch-btn--md {
+  height: 44px;
+  padding: 0 22px;
+  font-size: 0.95rem;
+}
+
+.ch-btn--lg {
+  height: 48px;
+  padding: 0 26px;
+  font-size: 1rem;
+}
+
+.ch-btn--primary {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-cta);
+}
+
+.ch-btn--primary:hover {
+  background-color: var(--brand-primary-hover);
+  transform: translateY(-1px);
+}
+
+.ch-btn--outline {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.ch-btn--outline:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  transform: translateY(-1px);
+}
+
+.ch-btn--ghost {
+  background-color: transparent;
+  color: var(--text-secondary);
+}
+
+.ch-btn--ghost:hover {
+  background-color: var(--brand-soft);
+  color: var(--brand-primary);
+}

@@ -1,0 +1,48 @@
+.ch-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.ch-logo__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ch-logo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .ch-logo__icon-wrap {
+  background-color: #ffffff;
+  padding: 2px;
+}
+
+[data-theme="dark"] .ch-logo__img {
+  mix-blend-mode: normal;
+}
+
+.ch-logo__wordmark {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.ch-logo__word-code {
+  color: var(--text-primary);
+}
+
+.ch-logo__word-hive {
+  color: var(--brand-primary);
+}
