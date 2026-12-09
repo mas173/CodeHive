@@ -84,7 +84,11 @@ CodeHive/
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── client/                    # React frontend
 │   ├── .env.example
-│   ├── public/assets/
+│   ├── wrangler.jsonc         # Cloudflare Workers Static Assets & SPA routing config
+│   ├── public/
+│   │   ├── _headers           # Security & asset cache headers
+│   │   ├── assets/
+│   │   └── favicon.svg
 │   └── src/
 │       ├── app/               # Router, providers & app bootstrap
 │       ├── assets/            # Images, icons & brand media

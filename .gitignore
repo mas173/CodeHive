@@ -3,6 +3,10 @@
 skills-lock.json
 .gravitas/
 
+# Cloudflare Wrangler local state
+.wrangler/
+.dev.vars
+
 # Environment variables
 .env
 .env.local
